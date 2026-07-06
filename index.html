@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Tree Map Challenge</title>
+
+<style>
+
+body{
+font-family:Arial,sans-serif;
+background:#FAF7F4;
+margin:0;
+padding:40px;
+text-align:center;
+}
+
+h1{
+color:#800020;
+margin-bottom:10px;
+}
+
+p{
+color:#555;
+margin-bottom:35px;
+}
+
+.card{
+background:white;
+width:700px;
+margin:20px auto;
+padding:20px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.word{
+font-size:28px;
+font-weight:bold;
+margin-bottom:20px;
+color:#800020;
+}
+
+.buttons{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:10px;
+}
+
+button{
+padding:12px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+background:#D4AF37;
+font-weight:bold;
+transition:.3s;
+}
+
+button:hover{
+background:#800020;
+color:white;
+}
+
+.correct{
+color:green;
+font-weight:bold;
+font-size:20px;
+margin-top:15px;
+}
+
+.wrong{
+color:red;
+font-weight:bold;
+font-size:20px;
+margin-top:15px;
+}
+
+#score{
+margin-top:30px;
+font-size:22px;
+font-weight:bold;
+color:#800020;
+}
+
+#next{
+display:none;
+margin-top:30px;
+background:#800020;
+color:white;
+padding:15px 35px;
+font-size:18px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🌳 Tree Map Challenge</h1>
+
+<p>
+Choose the correct Part of Speech for each word.
+</p>
+
+<div class="card">
+
+<div id="word" class="word"></div>
+
+<div class="buttons">
+
+<button onclick="check('Noun')">📘 Noun</button>
+<button onclick="check('Verb')">🏃 Verb</button>
+<button onclick="check('Adjective')">✨ Adjective</button>
+<button onclick="check('Adverb')">⚡ Adverb</button>
+
+<button onclick="check('Pronoun')">👤 Pronoun</button>
+<button onclick="check('Preposition')">📍 Preposition</button>
+<button onclick="check('Conjunction')">🔗 Conjunction</button>
+<button onclick="check('Interjection')">🎉 Interjection</button>
+
+</div>
+
+<div id="feedback"></div>
+
+</div>
+
+<div id="score"></div>
+
+<button id="next" onclick="nextQuestion()">
+Next Word →
+</button>
+
+<script>
+
+const questions=[
+
+{word:"happy",answer:"Adjective"},
+{word:"school",answer:"Noun"},
+{word:"run",answer:"Verb"},
+{word:"quickly",answer:"Adverb"},
+{word:"wow",answer:"Interjection"},
+{word:"under",answer:"Preposition"},
+{word:"and",answer:"Conjunction"},
+{word:"she",answer:"Pronoun"}
+
+];
+
+let current=0;
+let score=0;
+
+showQuestion();
+
+function showQuestion(){
+
+document.getElementById("word").innerHTML=questions[current].word;
+
+document.getElementById("feedback").innerHTML="";
+
+document.getElementById("next").style.display="none";
+
+}
+
+function check(choice){
+
+let answer=questions[current].answer;
+
+if(choice===answer){
+
+score++;
+
+document.getElementById("feedback").innerHTML=
+"<div class='correct'>✅ Correct!</div>";
+
+}else{
+
+document.getElementById("feedback").innerHTML=
+"<div class='wrong'>❌ Incorrect.<br>Correct answer: <b>"+answer+"</b></div>";
+
+}
+
+document.getElementById("next").style.display="inline-block";
+
+}
+
+function nextQuestion(){
+
+current++;
+
+if(current<questions.length){
+
+showQuestion();
+
+}else{
+
+document.querySelector(".card").innerHTML=
+"<h2>🎉 Great Job!</h2><p>You completed the challenge.</p>";
+
+document.getElementById("score").innerHTML=
+"Final Score: <b>"+score+" / "+questions.length+"</b>";
+
+document.getElementById("next").style.display="none";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
